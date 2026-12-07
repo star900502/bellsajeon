@@ -16,6 +16,28 @@ def split(v):
     return [x for x in (v or "").split(", ") if x]
 
 
+def credits(wr, dr):
+    """엑셀의 글/그림 칸 메모('(원작 ○○)', '(역할 미확인)')를 화면용 역할 목록으로 바꿔요."""
+    import re
+    wr, dr = (wr or "").strip(), (dr or "").strip()
+    out, orig = [], ""
+    m = re.search(r"\(원작 ([^)]+)\)", wr)
+    if m:
+        orig = m.group(1).strip()
+        wr = wr.replace(m.group(0), "").strip()
+    if "(역할 미확인)" in wr:
+        out.append(["작가", wr.replace("(역할 미확인)", "").strip()])
+    elif wr and dr and wr != dr:
+        out += [["글", wr], ["그림", dr]]
+    elif dr and not wr:
+        out.append(["그림", dr])
+    elif wr or dr:
+        out.append(["글·그림", wr or dr])
+    if orig:
+        out.append(["원작", orig])
+    return out
+
+
 def main(src, out):
     wb = load_workbook(src, data_only=True)
 
@@ -47,7 +69,7 @@ def main(src, out):
         if not r[0]:
             continue
         works.append({
-            "id": r[0], "t": r[1], "wr": r[2] or "", "dr": r[3] or "",
+            "id": r[0], "t": r[1], "cr": credits(r[2], r[3]),
             "country": r[4] or "", "age": r[5] or "", "soft": r[6] or "", "st": r[7] or "",
             "y": str(r[8] or ""), "d": r[9] or "",
             "g": {"세계관": split(r[10]), "관계": split(r[11]), "공": split(r[12]), "수": split(r[13]), "분위기": split(r[14])},
