@@ -12,3 +12,7 @@ python tools/export_data.py ../벨과사전_웹툰DB.xlsx data.json
 - 로컬에서 보기: `python -m http.server 8791` 후 `http://localhost:8791`
 - 찜과 '마음의 양식 같이 쓰기' 설정은 브라우저(localStorage)에만 저장돼요.
 - 표지는 각 플랫폼의 공식 대표 이미지 주소를 출처와 함께 보여줘요. 19세 작품 표지는 쓰지 않아요.
+
+## 업데이트 올릴 때
+
+브라우저가 예전 파일을 기억하지 않도록, `index.html`의 `?v=20261207c` 값을 바꿔서(예: 날짜+알파벳) 같이 올려요.

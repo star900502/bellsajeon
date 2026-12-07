@@ -476,7 +476,8 @@
     lastRoute = r; firstRoute = false;
   }
 
-  fetch("data.json").then(r => r.json()).then(data => {
+  const VER = (document.currentScript && document.currentScript.dataset.v) || "";
+  fetch("data.json" + (VER ? "?v=" + VER : "")).then(r => r.json()).then(data => {
     D = data;
     hidden = new Set(D.hidden);
     Object.entries(D.cats).forEach(([k, xs]) => xs.forEach(x => { tagCat[x.t] = k; }));
